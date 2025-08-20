@@ -1,0 +1,76 @@
+[gd_scene load_steps=2 format=3 uid="uid://emn7ne7ahjys"]
+
+[ext_resource type="Texture2D" uid="uid://dc5rd48hk14gh" path="res://art_library/meme/jiang_yuan.png" id="1_hhjd5"]
+
+[node name="GameUi" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Status" type="Panel" parent="."]
+self_modulate = Color(1, 1, 1, 0.32549)
+layout_mode = 0
+offset_right = 523.0
+offset_bottom = 198.0
+scale = Vector2(0.695, 0.695)
+
+[node name="avatar" type="TextureRect" parent="Status"]
+self_modulate = Color(0, 0, 0, 0.337255)
+layout_mode = 2
+offset_left = 16.0
+offset_top = 21.0
+offset_right = 164.0
+offset_bottom = 169.0
+texture = ExtResource("1_hhjd5")
+
+[node name="TextureRect2" type="TextureRect" parent="Status/avatar"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 11.0
+offset_right = 137.0
+offset_bottom = 139.0
+texture = ExtResource("1_hhjd5")
+
+[node name="sus-level" type="ProgressBar" parent="Status"]
+modulate = Color(1, 0.380392, 1, 1)
+layout_mode = 2
+offset_left = 181.0
+offset_top = 126.0
+offset_right = 485.0
+offset_bottom = 153.0
+value = 25.0
+
+[node name="title-character" type="Label" parent="Status"]
+layout_mode = 2
+offset_left = 187.0
+offset_top = 28.0
+offset_right = 240.0
+offset_bottom = 51.0
+text = "角色： "
+
+[node name="content-character" type="Label" parent="Status/title-character"]
+offset_left = 53.0
+offset_right = 106.0
+offset_bottom = 23.0
+text = "江源"
+
+[node name="title-level" type="Label" parent="Status"]
+layout_mode = 2
+offset_left = 187.0
+offset_top = 55.0
+offset_right = 240.0
+offset_bottom = 78.0
+text = "等级:"
+
+[node name="content-level" type="Label" parent="Status/title-level"]
+offset_left = 53.0
+offset_right = 106.0
+offset_bottom = 23.0
+text = "初阶-一等"
+
+[node name="Label" type="Label" parent="Status"]
+layout_mode = 2
+offset_left = 185.0
+offset_top = 90.0
+offset_right = 225.0
+offset_bottom = 113.0
+text = "怀疑值："

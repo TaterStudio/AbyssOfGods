@@ -2,13 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://dc5rd48hk14gh" path="res://art_library/meme/jiang_yuan.png" id="1_hhjd5"]
 
-[node name="GameUi" type="Control"]
-layout_mode = 3
-anchors_preset = 0
+[node name="GameUi" type="CanvasLayer"]
 
 [node name="Status" type="Panel" parent="."]
 self_modulate = Color(1, 1, 1, 0.32549)
-layout_mode = 0
 offset_right = 523.0
 offset_bottom = 198.0
 scale = Vector2(0.695, 0.695)
@@ -48,6 +45,7 @@ offset_bottom = 51.0
 text = "角色： "
 
 [node name="content-character" type="Label" parent="Status/title-character"]
+layout_mode = 0
 offset_left = 53.0
 offset_right = 106.0
 offset_bottom = 23.0
@@ -62,6 +60,7 @@ offset_bottom = 78.0
 text = "等级:"
 
 [node name="content-level" type="Label" parent="Status/title-level"]
+layout_mode = 0
 offset_left = 53.0
 offset_right = 106.0
 offset_bottom = 23.0

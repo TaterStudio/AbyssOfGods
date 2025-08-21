@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://dl88mxgn0sepe"]
+
+[ext_resource type="PackedScene" uid="uid://7gcl7ml8ymgu" path="res://game_scene/character/character_base.tscn" id="1_3vyui"]
+[ext_resource type="Texture2D" uid="uid://bc6lqmjftarmv" path="res://art_library/polygon/triangle.png" id="2_ub7jb"]
+[ext_resource type="Texture2D" uid="uid://cyotnmmgl14tb" path="res://art_library/meme/sha_bi.png" id="3_qt7lk"]
+
+[node name="破妄者" instance=ExtResource("1_3vyui")]
+
+[node name="CampIndicator" parent="Model/ScalUnify" index="0"]
+self_modulate = Color(9.2411e-06, 0.67882, 0.904379, 1)
+position = Vector2(-1, -37)
+scale = Vector2(0.855, 0.855)
+texture = ExtResource("2_ub7jb")
+
+[node name="Character" parent="Model/ScalUnify" index="1"]
+texture = ExtResource("3_qt7lk")

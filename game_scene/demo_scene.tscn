@@ -1,0 +1,69 @@
+[gd_scene load_steps=6 format=3 uid="uid://qp7pamrhtadh"]
+
+[ext_resource type="Texture2D" uid="uid://bf680xlcwqdi7" path="res://art_library/polygon/square.png" id="1_52pej"]
+[ext_resource type="PackedScene" uid="uid://emn7ne7ahjys" path="res://game_scene/ui/game_ui.tscn" id="2_6725v"]
+[ext_resource type="PackedScene" uid="uid://c75n1vws8ufjj" path="res://game_scene/character/狂信徒.tscn" id="3_dko7s"]
+[ext_resource type="PackedScene" uid="uid://dl88mxgn0sepe" path="res://game_scene/character/破妄者.tscn" id="4_283b2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mjkvl"]
+
+[node name="DemoScene" type="Node"]
+
+[node name="GameUi" parent="." instance=ExtResource("2_6725v")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Node2D"]
+position = Vector2(-511, -5)
+scale = Vector2(1, 35.36)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/StaticBody2D"]
+position = Vector2(1.01328e-06, -1.01328e-06)
+scale = Vector2(0.120482, 0.120482)
+texture = ExtResource("1_52pej")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D"]
+shape = SubResource("RectangleShape2D_mjkvl")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Node2D"]
+position = Vector2(570, -6)
+scale = Vector2(1, 35.36)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/StaticBody2D2"]
+position = Vector2(1.01328e-06, -1.01328e-06)
+scale = Vector2(0.120482, 0.120482)
+texture = ExtResource("1_52pej")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D2"]
+shape = SubResource("RectangleShape2D_mjkvl")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Node2D"]
+position = Vector2(29, 341)
+scale = Vector2(56, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/StaticBody2D3"]
+position = Vector2(1.01328e-06, -1.01328e-06)
+scale = Vector2(0.120482, 0.120482)
+texture = ExtResource("1_52pej")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D3"]
+shape = SubResource("RectangleShape2D_mjkvl")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Node2D"]
+position = Vector2(29, -346)
+scale = Vector2(56, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/StaticBody2D4"]
+position = Vector2(1.01328e-06, -1.01328e-06)
+scale = Vector2(0.120482, 0.120482)
+texture = ExtResource("1_52pej")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D4"]
+shape = SubResource("RectangleShape2D_mjkvl")
+
+[node name="狂信徒" parent="." instance=ExtResource("3_dko7s")]
+
+[node name="破妄者" parent="." instance=ExtResource("4_283b2")]
+position = Vector2(-173, -2)

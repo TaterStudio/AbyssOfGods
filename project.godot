@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="abyss_of_gods"
-run/main_scene="uid://emn7ne7ahjys"
+run/main_scene="uid://qp7pamrhtadh"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -19,6 +19,19 @@ config/icon="res://icon.svg"
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/finite_state_machine/plugin.cfg")
+
+[layer_names]
+
+2d_physics/layer_1="默认"
+2d_physics/layer_2="狂信徒"
+2d_physics/layer_3="破妄者"
+2d_physics/layer_4="善悯雕像"
+2d_physics/layer_5="江渊(破妄者)"
+2d_physics/layer_6="江源(狂信徒)"
 
 [rendering]
 

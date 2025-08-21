@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3 uid="uid://dg1ifn2ksv77o"]
+
+[ext_resource type="Shader" uid="uid://cgiavg36slvoa" path="res://shaders/color_only.gdshader" id="1_8t8f4"]
+[ext_resource type="Texture2D" uid="uid://cfe5pvwlfv6vh" path="res://icon.svg" id="1_e0eb0"]
+[ext_resource type="Material" uid="uid://nhiiajysbagu" path="res://material/radius_entity.tres" id="1_jie6t"]
+[ext_resource type="Texture2D" uid="uid://d4g34a03rl5rg" path="res://art_library/meme/jiang_yue.png" id="2_jie6t"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qt1s0"]
+shader = ExtResource("1_8t8f4")
+shader_parameter/texture_size = Vector2(0, 0)
+shader_parameter/radius = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jie6t"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8t8f4"]
+
+[node name="EntityBase" type="CharacterBody2D"]
+motion_mode = 1
+
+[node name="Model" type="Node2D" parent="."]
+
+[node name="ScalUnify" type="Node2D" parent="Model"]
+scale = Vector2(0.75, 0.75)
+
+[node name="CampIndicator" type="Sprite2D" parent="Model/ScalUnify"]
+self_modulate = Color(1, 0, 1, 1)
+material = SubResource("ShaderMaterial_qt1s0")
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("1_e0eb0")
+
+[node name="Character" type="Sprite2D" parent="Model/ScalUnify"]
+material = ExtResource("1_jie6t")
+position = Vector2(0, -1)
+texture = ExtResource("2_jie6t")
+
+[node name="PhysicShape" type="CollisionShape2D" parent="."]
+visible = false
+scale = Vector2(6.355, 6.355)
+shape = SubResource("CircleShape2D_jie6t")
+
+[node name="AlramRange" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AlramRange"]
+scale = Vector2(30, 30)
+shape = SubResource("CircleShape2D_8t8f4")

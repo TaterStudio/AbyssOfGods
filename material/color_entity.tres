@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cgt5c14k3myly"]
+
+[ext_resource type="Shader" uid="uid://cgiavg36slvoa" path="res://shaders/color_only.gdshader" id="1_i1wrt"]
+
+[resource]
+shader = ExtResource("1_i1wrt")
+shader_parameter/texture_size = Vector2(128, 128)
+shader_parameter/radius = 64.0

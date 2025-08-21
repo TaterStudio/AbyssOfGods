@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://nhiiajysbagu"]
+
+[ext_resource type="Shader" uid="uid://c7xqul6puvm5b" path="res://shaders/circular_canvas_item.gdshader" id="1_lqlji"]
+
+[resource]
+shader = ExtResource("1_lqlji")
+shader_parameter/texture_size = Vector2(128, 128)
+shader_parameter/radius = 64.0

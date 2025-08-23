@@ -1,0 +1,71 @@
+[gd_scene load_steps=10 format=3 uid="uid://7gcl7ml8ymgu"]
+
+[ext_resource type="PackedScene" uid="uid://dg1ifn2ksv77o" path="res://game_scene/character/entity_base.tscn" id="1_e0eb0"]
+[ext_resource type="Script" uid="uid://cl5x7d20iogyh" path="res://scripts/character/character_control.gd" id="2_qt1s0"]
+[ext_resource type="Script" uid="uid://cy5cvsq5uplwa" path="res://addons/finite_state_machine/scripts/state_machine_state.gd" id="3_oq4up"]
+[ext_resource type="Script" uid="uid://dmki78yuee001" path="res://scripts/character/state/character_state_machine.gd" id="3_qt1s0"]
+[ext_resource type="Script" uid="uid://do2x5puj2tl14" path="res://scripts/character/state/character_wander.gd" id="4_8h2jd"]
+[ext_resource type="Script" uid="uid://csns5w87qpt2r" path="res://scripts/character/state/character_pursue.gd" id="5_27amn"]
+[ext_resource type="Script" uid="uid://q37v4tvpulew" path="res://scripts/character/state/character_attack.gd" id="6_8h2jd"]
+[ext_resource type="Script" uid="uid://bqi4gdc5fp33m" path="res://scripts/character/state/character_damaged.gd" id="8_ubq42"]
+
+[sub_resource type="Curve" id="Curve_ubq42"]
+_data = [Vector2(0.028169, 0.981187), 0.0, -2.86938, 0, 0, Vector2(1, 0.00289428), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="CharacterBase" instance=ExtResource("1_e0eb0")]
+script = ExtResource("2_qt1s0")
+
+[node name="ScalUnify" parent="Model" index="0"]
+scale = Vector2(0.5, 0.5)
+
+[node name="AlramRange" parent="." index="2"]
+visible = false
+
+[node name="StateMachine" type="Node" parent="." index="3" node_paths=PackedStringArray("character_wander", "character_control", "pursure_state", "attack_state", "damaged_state", "current_state")]
+script = ExtResource("3_qt1s0")
+character_wander = NodePath("WanderState")
+character_control = NodePath("..")
+pursure_state = NodePath("PursueState")
+attack_state = NodePath("AttackState")
+damaged_state = NodePath("DamagedState")
+current_state = NodePath("WanderState")
+metadata/_custom_type_script = "uid://dwqv65m8ieqgg"
+
+[node name="WanderState" type="Node" parent="StateMachine" index="0" node_paths=PackedStringArray("character_body", "sensor_araea")]
+script = ExtResource("4_8h2jd")
+character_body = NodePath("../..")
+sensor_araea = NodePath("../../AlramRange")
+metadata/_custom_type_script = "uid://cy5cvsq5uplwa"
+
+[node name="PursueState" type="Node" parent="StateMachine" index="1" node_paths=PackedStringArray("character_control")]
+script = ExtResource("5_27amn")
+character_control = NodePath("../..")
+attack_distance = 100.0
+metadata/_custom_type_script = "uid://cy5cvsq5uplwa"
+
+[node name="AttackState" type="Node" parent="StateMachine" index="2" node_paths=PackedStringArray("character_control", "character_state")]
+script = ExtResource("6_8h2jd")
+character_control = NodePath("../..")
+character_state = NodePath("..")
+metadata/_custom_type_script = "uid://cy5cvsq5uplwa"
+
+[node name="FleeState" type="Node" parent="StateMachine" index="3"]
+script = ExtResource("3_oq4up")
+metadata/_custom_type_script = "uid://cy5cvsq5uplwa"
+
+[node name="DamagedState" type="Node" parent="StateMachine" index="4" node_paths=PackedStringArray("exit_timer", "invincible_timer", "character_control", "character_state")]
+script = ExtResource("8_ubq42")
+exit_timer = NodePath("ExitTimer")
+invincible_timer = NodePath("InvincibleTimer")
+character_control = NodePath("../..")
+character_state = NodePath("..")
+knockback_speed = SubResource("Curve_ubq42")
+knockback_duration = 1.0
+metadata/_custom_type_script = "uid://cy5cvsq5uplwa"
+
+[node name="ExitTimer" type="Timer" parent="StateMachine/DamagedState" index="0"]
+wait_time = 0.2
+
+[node name="InvincibleTimer" type="Timer" parent="StateMachine/DamagedState" index="1"]
+wait_time = 0.1

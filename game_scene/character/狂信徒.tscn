@@ -1,11 +1,23 @@
 [gd_scene load_steps=3 format=3 uid="uid://c75n1vws8ufjj"]
 
 [ext_resource type="PackedScene" uid="uid://7gcl7ml8ymgu" path="res://game_scene/character/character_base.tscn" id="1_jtxid"]
-[ext_resource type="Texture2D" uid="uid://bc6lqmjftarmv" path="res://art_library/polygon/triangle.png" id="2_xepym"]
+[ext_resource type="Texture2D" uid="uid://cheqy02hqcq2b" path="res://art_library/polygon/diamond.png" id="2_j7ljk"]
 
 [node name="狂信徒" instance=ExtResource("1_jtxid")]
+collision_layer = 2
+collision_mask = 63
 
 [node name="CampIndicator" parent="Model/ScalUnify" index="0"]
-position = Vector2(0, -34)
 scale = Vector2(0.845, 0.845)
-texture = ExtResource("2_xepym")
+texture = ExtResource("2_j7ljk")
+
+[node name="AlramRange" parent="." index="2"]
+visible = true
+collision_layer = 0
+collision_mask = 20
+
+[node name="DamagedState" parent="StateMachine" index="4"]
+knockback_duration = 1.5
+
+[node name="InvincibleTimer" parent="StateMachine/DamagedState" index="1"]
+wait_time = 0.2

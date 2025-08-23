@@ -64,6 +64,13 @@ texture = ExtResource("1_52pej")
 shape = SubResource("RectangleShape2D_mjkvl")
 
 [node name="狂信徒" parent="." instance=ExtResource("3_dko7s")]
+position = Vector2(482, 270)
 
 [node name="破妄者" parent="." instance=ExtResource("4_283b2")]
-position = Vector2(-173, -2)
+position = Vector2(-408, -259)
+
+[node name="狂信徒2" parent="." instance=ExtResource("3_dko7s")]
+position = Vector2(179, -110)
+
+[node name="破妄者2" parent="." instance=ExtResource("4_283b2")]
+position = Vector2(-266, -116)

@@ -11,6 +11,7 @@ shader_parameter/texture_size = Vector2(0, 0)
 shader_parameter/radius = 0.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jie6t"]
+radius = 31.7805
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8t8f4"]
 
@@ -34,8 +35,6 @@ position = Vector2(0, -1)
 texture = ExtResource("2_jie6t")
 
 [node name="PhysicShape" type="CollisionShape2D" parent="."]
-visible = false
-scale = Vector2(6.355, 6.355)
 shape = SubResource("CircleShape2D_jie6t")
 
 [node name="AlramRange" type="Area2D" parent="."]
